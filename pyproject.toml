@@ -1,2 +1,16 @@
+[project]
+name = "herbo-natura"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==6.1.3",
+    "django-tidb==6.1.0",
+    "PyMySQL==1.2.4",
+    "certifi==2026.11.20",
+    "whitenoise==6.12.0",
+    "Unidecode==1.4.0",
+    "Pillow>=10.0",
+]
+
 [tool.vercel]
 entrypoint = "mysite.wsgi:application"
