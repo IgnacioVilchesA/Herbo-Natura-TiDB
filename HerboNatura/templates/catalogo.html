@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block titulo %}Catálogo | Herbo Natura{% endblock %}
 {% block descripcion %}Catálogo de hierbas y productos naturales de Herbo Natura{% endblock %}
@@ -29,6 +30,14 @@
         {% for producto in productos %}
             <div class="col-md-6 col-lg-4">
                 <article class="card h-100 shadow-sm">
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" class="product-image w-100 object-fit-cover"
+                             alt="{{ producto.nombre }}">
+                    {% else %}
+                        <div class="product-image product-image-{{ producto.id }}" role="img"
+                             aria-label="Imagen de {{ producto.nombre }}"
+                             style="background-image: url('{% static 'img/Productos.png' %}')"></div>
+                    {% endif %}
                     <div class="card-body">
                         <span class="badge text-bg-light mb-2">{{ producto.categoria }}</span>
                         <h2 class="card-title h5">{{ producto.nombre }}</h2>
@@ -36,10 +45,22 @@
                     </div>
                     <div class="card-footer bg-white d-flex justify-content-between align-items-center">
                         <strong class="text-success">${{ producto.precio }}</strong>
-                        {% if producto.stock > 0 %}
-                            <span class="small text-body-secondary">Disponible: {{ producto.stock }} unidades</span>
+                        {% if producto.stock_disponible > 0 %}
+                            <span class="small text-body-secondary">Disponible: {{ producto.stock_disponible }} unidades</span>
                         {% else %}
                             <span class="badge text-bg-secondary">Producto agotado</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body pt-0">
+                        {% if producto.stock_disponible > 0 %}
+                            <form method="POST" action="{% url 'agregar_al_carrito' producto.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-success w-100" type="submit">
+                                    <i class="bi bi-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </form>
+                        {% else %}
+                            <button class="btn btn-outline-secondary w-100" type="button" disabled>Sin stock</button>
                         {% endif %}
                     </div>
                 </article>

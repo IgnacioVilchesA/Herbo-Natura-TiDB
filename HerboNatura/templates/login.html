@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Iniciar sesión | Herbo Natura{% endblock %}
+
+{% block contenido %}
+<section class="login-page" aria-labelledby="login-title">
+    <div class="card login-card shadow">
+        <div class="login-card-header">
+            <div class="login-mark" aria-hidden="true">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <span class="login-eyebrow">Acceso a tu cuenta</span>
+            <h1 id="login-title" class="h3 mb-2">Te damos la bienvenida</h1>
+            <p class="mb-0">Inicia sesión para continuar en Herbo Natura.</p>
+        </div>
+
+        <div class="card-body login-card-body">
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                    <i class="bi bi-exclamation-circle-fill mt-1" aria-hidden="true"></i>
+                    <div>El usuario o la contraseña no son correctos. Inténtalo nuevamente.</div>
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div class="mb-4">
+                    <label for="{{ form.username.id_for_label }}" class="form-label fw-semibold">
+                        Usuario
+                    </label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    <label for="{{ form.password.id_for_label }}" class="form-label fw-semibold">
+                        Contraseña
+                    </label>
+                    {{ form.password }}
+                    {% for error in form.password.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg w-100 login-submit">
+                    <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <p class="login-note text-body-secondary small mb-0">
+                <i class="bi bi-lock-fill me-1" aria-hidden="true"></i>
+                ¿Aún no tienes cuenta?
+                <a href="{% url 'registro_cliente' %}" class="link-success fw-semibold">Crear cuenta</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

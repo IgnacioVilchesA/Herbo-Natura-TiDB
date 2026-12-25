@@ -1,0 +1,23 @@
+# Variables de entorno (contiene contraseñas locales, NO subir a Git)
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales
+.venv/
+venv/
+areaVirtaul/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local y archivos subidos
+db.sqlite3
+media/
+
+# Archivos del sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+Django==6.1.3
+django-tidb==6.1.0
+mysqlclient==2.3.2
+Unidecode==1.4.0
+Pillow>=10.0

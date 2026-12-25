@@ -1,0 +1,103 @@
+[
+{
+  "model": "HerboNatura.producto",
+  "pk": 1,
+  "fields": {
+    "nombre": "Melisa",
+    "categoria": "Hierbas para infusión",
+    "precio": 3990,
+    "stock": 8,
+    "descripcion": "Hojas de melisa deshidratadas para preparar infusiones."
+  }
+},
+{
+  "model": "HerboNatura.producto",
+  "pk": 2,
+  "fields": {
+    "nombre": "Manzanilla",
+    "categoria": "Hierbas para infusión",
+    "precio": 2990,
+    "stock": 6,
+    "descripcion": "Flores de manzanilla seleccionadas."
+  }
+},
+{
+  "model": "HerboNatura.producto",
+  "pk": 3,
+  "fields": {
+    "nombre": "Valeriana",
+    "categoria": "Hierbas naturales",
+    "precio": 4990,
+    "stock": 8,
+    "descripcion": "Raíz de valeriana deshidratada."
+  }
+},
+{
+  "model": "HerboNatura.producto",
+  "pk": 4,
+  "fields": {
+    "nombre": "Lavanda",
+    "categoria": "Hierbas aromáticas",
+    "precio": 3590,
+    "stock": 0,
+    "descripcion": "Flores secas de lavanda."
+  }
+},
+{
+  "model": "HerboNatura.producto",
+  "pk": 5,
+  "fields": {
+    "nombre": "Menta",
+    "categoria": "Hierbas para infusión",
+    "precio": 2590,
+    "stock": 11,
+    "descripcion": "Hojas de menta deshidratadas."
+  }
+},
+{
+  "model": "HerboNatura.producto",
+  "pk": 6,
+  "fields": {
+    "nombre": "Boldo",
+    "categoria": "Hierbas naturales",
+    "precio": 3290,
+    "stock": 10,
+    "descripcion": "Hojas de boldo para preparar infusiones."
+  }
+},
+{
+  "model": "HerboNatura.producto",
+  "pk": 30002,
+  "fields": {
+    "nombre": "Melena de leon",
+    "categoria": "hongo comestible",
+    "precio": 1400,
+    "stock": 2,
+    "descripcion": "La melena de león (Hericium erinaceus) no es una planta, sino un hongo comestible y medicinal con espinas o \"flecos\" colgantes blancos (que pueden volverse amarillentos o marrones)"
+  }
+},
+{
+  "model": "HerboNatura.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Hierbas para infusión",
+    "descripcion": "Hierbas secas ideales para preparar té e infusiones."
+  }
+},
+{
+  "model": "HerboNatura.categoria",
+  "pk": 2,
+  "fields": {
+    "nombre": "Hierbas naturales",
+    "descripcion": "Plantas medicinales y raíces naturales."
+  }
+},
+{
+  "model": "HerboNatura.categoria",
+  "pk": 3,
+  "fields": {
+    "nombre": "Hierbas aromáticas",
+    "descripcion": "Flores y hojas aromáticas de uso tradicional."
+  }
+}
+]

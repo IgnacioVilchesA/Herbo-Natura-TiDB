@@ -10,10 +10,27 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _cargar_env_local(ruta_env):
+    """Carga variables KEY=VALUE desde .env sin dependencias externas (no sobrescribe el entorno)."""
+    if not ruta_env.exists():
+        return
+    for linea in ruta_env.read_text(encoding='utf-8').splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith('#') or '=' not in linea:
+            continue
+        clave, valor = linea.split('=', 1)
+        os.environ.setdefault(clave.strip(), valor.strip().strip('"').strip("'"))
+
+
+# Carga la contraseña local de TiDB Cloud desde .env (archivo ignorado por Git).
+_cargar_env_local(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -62,6 +79,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'HerboNatura.context_processors.carrito_cantidad',
             ],
         },
     },
@@ -73,10 +91,30 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+# Conexión a MySQL en la nube (TiDB Cloud) usando django-tidb.
+# La contraseña se lee desde la variable de entorno TIDB_PASSWORD (definida en .env local,
+# el cual está en .gitignore para no exponer credenciales en GitHub).
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # Motor compatible con TiDB Cloud (basado en MySQL) provisto por el paquete django-tidb.
+        'ENGINE': 'django_tidb',
+        # Base de datos propia del proyecto. No se usa 'sys' porque es un esquema interno
+        # del sistema en MySQL/TiDB; las tablas de Django deben vivir en su propio esquema.
+        'NAME': 'herbonatura_db',
+        # Usuario entregado por TiDB Cloud (incluye el prefijo del clúster antes del punto).
+        'USER': '2JhpCswuv4mynMv.root',
+        # Contraseña cargada desde la variable de entorno TIDB_PASSWORD (ver .env.example).
+        'PASSWORD': os.environ.get('TIDB_PASSWORD', ''),
+        # Servidor (host) del clúster TiDB Cloud en la región ap-northeast-1 (Tokio).
+        'HOST': 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com',
+        # Puerto estándar de conexión MySQL en TiDB Cloud (4000, no el 3306 clásico).
+        'PORT': 4000,
+        # TiDB Cloud exige conexión cifrada (TLS/SSL).
+        # 'ssl_mode': 'REQUIRED' activa SSL sin requerir un archivo CA manual (<CA_PATH>);
+        # si en algún entorno te piden el certificado raíz, agrega 'ssl': {'ca': 'ruta/al/ca.pem'}.
+        'OPTIONS': {
+            'ssl_mode': 'REQUIRED',
+        },
     }
 }
 
@@ -103,7 +141,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es'
 
 TIME_ZONE = 'UTC'
 
@@ -116,10 +154,16 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = '/static/'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+
+# Corregido: 'login' debe ir en minúsculas para coincidir exactamente con name="login" en HerboNatura/urls.py
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "catalogo"
 
 MAILERS = {
     'default': {

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo %}Demostración completada | Herbo Natura{% endblock %}
+{% block descripcion %}Resultado de la demostración de compra de Herbo Natura{% endblock %}
+
+{% block contenido %}
+    <section class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5 text-center">
+            <i class="bi bi-check-circle text-success display-3" aria-hidden="true"></i>
+            <h1 class="h2 mt-3">Demostración completada</h1>
+            <p>Seleccionaste pago con {{ metodo_pago }} para un total de ${{ total }}.</p>
+            <p class="alert alert-warning">
+                No se realizó ningún cobro real. Para aceptar pagos, la tienda debe conectarse a una pasarela de pago.
+            </p>
+            <a class="btn btn-success" href="{% url 'catalogo' %}">Volver al catálogo</a>
+        </div>
+    </section>
+{% endblock %}

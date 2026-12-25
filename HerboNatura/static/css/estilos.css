@@ -52,6 +52,90 @@
     filter: brightness(0) invert(1);
 }
 
+.product-image {
+    height: 220px;
+    background-repeat: no-repeat;
+    background-size: 300% 200%;
+}
+
+.product-image-1 { background-position: 0 0; }
+.product-image-2 { background-position: 50% 0; }
+.product-image-3 { background-position: 100% 0; }
+.product-image-4 { background-position: 0 100%; }
+.product-image-5 { background-position: 50% 100%; }
+.product-image-6 { background-position: 100% 100%; }
+
+.cart-product-image {
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+    background-size: 300% 200%;
+}
+
+.login-page {
+    width: min(100%, 480px);
+    margin: clamp(1.5rem, 7vh, 4rem) auto;
+}
+
+.login-card {
+    overflow: hidden;
+    border: 1px solid rgba(24, 60, 43, 0.1);
+    border-radius: 1.25rem;
+}
+
+.login-card-header {
+    padding: 2rem clamp(1.5rem, 6vw, 2.5rem);
+    color: #fff;
+    background: linear-gradient(140deg, #183c2b, #35734a);
+}
+
+.login-mark {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 1.35rem;
+}
+
+.login-eyebrow {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #d6e5cb;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.login-card-body {
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+}
+
+.login-card .form-control:focus {
+    border-color: #4c8b5d;
+    box-shadow: 0 0 0 0.25rem rgba(53, 115, 74, 0.18);
+}
+
+.login-submit {
+    border: 0;
+    background-color: #285d3c;
+}
+
+.login-submit:hover,
+.login-submit:focus-visible {
+    background-color: #183c2b;
+}
+
+.login-note {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
 /* RESPONSIVE */
 @media (max-width: 575.98px) {
     .navbar {

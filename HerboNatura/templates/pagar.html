@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block titulo %}Pago | Herbo Natura{% endblock %}
+{% block descripcion %}Selecciona una forma de pago para tu compra de demostración{% endblock %}
+
+{% block contenido %}
+    <h1 class="h2 mb-4">Finalizar compra</h1>
+    <div class="row g-4">
+        <section class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5">Forma de pago</h2>
+                    <p class="text-body-secondary">
+                        Selecciona débito o crédito para completar la demostración.
+                    </p>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-check border rounded p-3 ps-5 mb-2">
+                            <input class="form-check-input" type="radio" name="metodo_pago"
+                                   id="pago-debito" value="debito" required>
+                            <label class="form-check-label" for="pago-debito">
+                                <i class="bi bi-credit-card"></i> Tarjeta de débito
+                            </label>
+                        </div>
+                        <div class="form-check border rounded p-3 ps-5 mb-3">
+                            <input class="form-check-input" type="radio" name="metodo_pago"
+                                   id="pago-credito" value="credito" required>
+                            <label class="form-check-label" for="pago-credito">
+                                <i class="bi bi-credit-card-2-front"></i> Tarjeta de crédito
+                            </label>
+                        </div>
+                        <div class="alert alert-warning" role="note">
+                            Esta es una demostración: no ingreses datos de tarjeta. No se realizará ningún cobro real.
+                        </div>
+                        <button class="btn btn-success w-100" type="submit">
+                            Simular pago de ${{ total }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <aside class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5">Resumen</h2>
+                    {% for linea in lineas_carrito %}
+                        <div class="d-flex justify-content-between gap-3 py-2 border-bottom">
+                            <span>{{ linea.producto.nombre }} × {{ linea.cantidad }}</span>
+                            <strong>${{ linea.subtotal }}</strong>
+                        </div>
+                    {% endfor %}
+                    <div class="d-flex justify-content-between pt-3">
+                        <span>Total</span>
+                        <strong class="text-success">${{ total }}</strong>
+                    </div>
+                    <a class="btn btn-outline-secondary w-100 mt-3" href="{% url 'carrito' %}">
+                        Volver al carrito
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+{% endblock %}
