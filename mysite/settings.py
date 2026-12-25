@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+import certifi
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -37,12 +38,24 @@ _cargar_env_local(BASE_DIR / '.env')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-zc18&raa*v67*z)ji!5qp(rtk^4q!zy7#y1o1d0tax$grlu%v&'
+# En Vercel define la variable de entorno DJANGO_SECRET_KEY con una clave aleatoria segura.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-zc18&raa*v67*z)ji!5qp(rtk^4q!zy7#y1o1d0tax$grlu%v&',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# En Vercel (donde existe la variable VERCEL=1) DEBUG se desactiva automáticamente salvo override.
+DEBUG = os.environ.get(
+    'DEBUG',
+    'False' if os.environ.get('VERCEL') else 'True',
+).lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS = []
+# Dominios permitidos: localhost para desarrollo y *.vercel.app para despliegue en Vercel.
+ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
+
+# Orígenes de confianza para protección CSRF en formularios POST (login, registro, carrito, CRUD).
+CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
 
 
 # Application definition
@@ -59,6 +72,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # WhiteNoise permite servir archivos estáticos (CSS, imágenes, admin) en producción/serverless.
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -100,20 +115,22 @@ DATABASES = {
         'ENGINE': 'django_tidb',
         # Base de datos propia del proyecto. No se usa 'sys' porque es un esquema interno
         # del sistema en MySQL/TiDB; las tablas de Django deben vivir en su propio esquema.
-        'NAME': 'herbonatura_db',
+        'NAME': os.environ.get('TIDB_NAME', 'herbonatura_db'),
         # Usuario entregado por TiDB Cloud (incluye el prefijo del clúster antes del punto).
-        'USER': '2JhpCswuv4mynMv.root',
+        'USER': os.environ.get('TIDB_USER', '2JhpCswuv4mynMv.root'),
         # Contraseña cargada desde la variable de entorno TIDB_PASSWORD (ver .env.example).
         'PASSWORD': os.environ.get('TIDB_PASSWORD', ''),
         # Servidor (host) del clúster TiDB Cloud en la región ap-northeast-1 (Tokio).
-        'HOST': 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com',
+        'HOST': os.environ.get('TIDB_HOST', 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com'),
         # Puerto estándar de conexión MySQL en TiDB Cloud (4000, no el 3306 clásico).
-        'PORT': 4000,
+        'PORT': int(os.environ.get('TIDB_PORT', 4000)),
         # TiDB Cloud exige conexión cifrada (TLS/SSL).
-        # 'ssl_mode': 'REQUIRED' activa SSL sin requerir un archivo CA manual (<CA_PATH>);
-        # si en algún entorno te piden el certificado raíz, agrega 'ssl': {'ca': 'ruta/al/ca.pem'}.
+        # PyMySQL recibe el bundle de certificados CA desde certifi (funciona en Windows y en Vercel/Linux).
         'OPTIONS': {
-            'ssl_mode': 'REQUIRED',
+            'charset': 'utf8mb4',
+            'ssl': {
+                'ca': certifi.where(),
+            },
         },
     }
 }
@@ -154,6 +171,16 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = '/static/'
+# Carpeta donde Vercel (y collectstatic) recopilan los archivos estáticos para servirlos desde CDN.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 

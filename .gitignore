@@ -12,9 +12,10 @@ areaVirtaul/
 __pycache__/
 *.py[cod]
 
-# Base de datos local y archivos subidos
+# Base de datos local y archivos subidos/estáticos recopilados
 db.sqlite3
 media/
+staticfiles/
 
 # Archivos del sistema / editor
 .DS_Store
